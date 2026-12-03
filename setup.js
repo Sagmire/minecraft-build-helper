@@ -40,7 +40,7 @@ function renderSetup() {
       el('div', { class: 'setup-hero', 'aria-hidden': 'true' }, el('img', { src: 'icons/icon-192.png', alt: '' })),
       el('h2', {}, 'Welcome to Build Helper!'),
       el('p', {}, 'This app helps you build better in Minecraft. It has five parts:'),
-      el('ul', { class: 'setup-parts' }, ...TABS.map(([, icon, label]) => el('li', {}, `${icon} `, el('strong', {}, label), ` – ${TAB_BLURBS[label]}`))),
+      el('ul', { class: 'setup-parts' }, ...TABS.map(([key, , label]) => el('li', {}, pixelIcon(key), el('span', {}, el('strong', {}, label), ` – ${TAB_BLURBS[label]}`)))),
       el('p', { class: 'hint' }, 'Let\'s set a few things up. It takes about 30 seconds.'),
     ],
     level: () => [

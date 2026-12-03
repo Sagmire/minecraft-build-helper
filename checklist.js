@@ -55,7 +55,7 @@ function renderChecklist() {
   const total = CHECK_IDS.length;
 
   setContent(root,
-    sectionHead('Build checklist', 'Finished a build? Go through these points to spot what could be better. Each one links to the tip that explains it.'),
+    sectionHead('Build checklist', 'Finished a build? Go through these points to spot what could be better. Each one links to the tip that explains it.', 'checklist'),
     el('div', { class: 'card review' },
       el('label', { class: 'field' }, 'What did you build?', el('input', {
         class: 'input', id: 'reviewName', placeholder: 'e.g. My starter house', value: review.name,

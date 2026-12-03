@@ -29,7 +29,7 @@ function renderPalettes() {
   });
 
   setContent(root,
-    sectionHead('Block palettes', 'Sets of blocks that look good together. Each block has a job: base, walls, frame, roof or accent.'),
+    sectionHead('Block palettes', 'Sets of blocks that look good together. Each block has a job: base, walls, frame, roof or accent.', 'palettes'),
     el('div', { class: 'toolbar' },
       search,
       el('datalist', { id: 'blockNames' }, ...BLOCK_LIST.map(([, name]) => el('option', { value: name })))),

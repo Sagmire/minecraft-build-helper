@@ -28,7 +28,7 @@ The first time it opens, a short setup asks about your building experience (to p
 you), the styles you like (to star their palettes) and light or dark mode, then offers a quick
 tour of the app. Both can be run again from ⚙️ Settings.
 
-Light and dark mode, works on phones, and everything can be saved to a backup file (⚙️ Settings).
+A sidebar with pixel-art icons for each section (a bar along the bottom on phones). Light and dark mode, works on phones, and everything can be saved to a backup file (⚙️ Settings).
 The Windows installer lets you choose where to install the app.
 
 ## Running it

@@ -90,7 +90,7 @@ function renderInspiration() {
   const count = name => items.filter(i => i.category === name).length;
 
   setContent(root,
-    sectionHead('Inspiration', 'Save builds you like. Copy a picture from anywhere and press Ctrl + V here, drag photos in, or use Add photos.'),
+    sectionHead('Inspiration', 'Save builds you like. Copy a picture from anywhere and press Ctrl + V here, drag photos in, or use Add photos.', 'inspiration'),
     el('div', { class: 'toolbar' },
       el('button', { type: 'button', class: 'btn primary', id: 'addPhotosBtn', onclick: () => fileInput.click() }, '+ Add photos'),
       el('button', { type: 'button', class: 'btn', id: 'pasteBtn', onclick: pasteFromClipboard }, '📋 Paste'),
@@ -107,7 +107,7 @@ function renderInspiration() {
     shown.length
       ? el('div', { class: 'photo-grid' }, ...shown.map(photoTile))
       : el('div', { class: 'empty drop-hint' },
-        el('div', { class: 'empty-icon' }, '🖼️'),
+        el('div', { class: 'empty-icon' }, pixelIcon('inspiration')),
         el('strong', {}, items.length ? 'No photos in this category yet.' : 'No photos yet.'),
         el('span', {}, 'Copy a picture (a screenshot, or one from a website) and press Ctrl + V. You can also drag photos here.')),
   );

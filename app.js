@@ -4,7 +4,7 @@
 // every other file's functions are ready when it starts.
 
 const STORE_KEY = 'minecraftBuildHelper';
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 
 // [key, icon, label]
 const TABS = [
@@ -65,8 +65,11 @@ function setContent(node, ...children) {
   node.replaceChildren(...children.flat().filter(c => c != null && c !== false));
 }
 
-function sectionHead(title, intro) {
-  return el('header', { class: 'section-head' }, el('h1', {}, title), el('p', { class: 'intro' }, intro));
+// A page's header: its pixel icon, title and a line saying what the page is for.
+function sectionHead(title, intro, icon) {
+  return el('header', { class: 'section-head' },
+    icon && el('span', { class: 'head-icon' }, pixelIcon(icon)),
+    el('div', {}, el('h1', {}, title), el('p', { class: 'intro' }, intro)));
 }
 
 function chip(label, on, onclick, value = label) {
@@ -151,7 +154,7 @@ function buildTabs() {
   document.getElementById('tabs').replaceChildren(...TABS.map(([key, icon, label]) => el('a', {
     href: `#${key}`, class: 'tab-link', 'data-tab': key,
     onclick: e => { e.preventDefault(); showTab(key); },
-  }, el('span', { class: 'tab-icon', 'aria-hidden': 'true' }, icon), el('span', { class: 'tab-label' }, label))));
+  }, pixelIcon(key, 'tab-icon'), el('span', { class: 'tab-label' }, label))));
 }
 
 function showTab(name) {
@@ -260,7 +263,9 @@ async function start() {
   state = loadState();
   applyTheme();
   buildTabs();
-  document.getElementById('settingsBtn').addEventListener('click', openSettings);
+  const settingsBtn = document.getElementById('settingsBtn');
+  settingsBtn.append(pixelIcon('settings', 'tab-icon'), el('span', { class: 'tab-label' }, 'Settings'));
+  settingsBtn.addEventListener('click', openSettings);
   // Clicking the dark area around a window closes it. Setup only closes with its own buttons
   // (not Esc or clicking outside), so it isn't lost by accident.
   for (const dialog of document.querySelectorAll('dialog:not(#setupDialog)')) {

@@ -164,14 +164,14 @@ function redrawPlanner() {
 function renderPlanList() {
   const root = document.getElementById('tab-planner');
   setContent(root,
-    sectionHead('Planner', 'Plan your next build. Start simple to decide what to build, or place every block in 3D.'),
+    sectionHead('Planner', 'Plan your next build. Start simple to decide what to build, or place every block in 3D.', 'planner'),
     el('div', { class: 'new-plan-choices', id: 'newPlanChoices' },
       el('button', { type: 'button', class: 'card new-plan', id: 'newSimplePlanBtn', onclick: () => newPlan({ mode: 'simple' }) },
-        el('span', { class: 'new-plan-icon', 'aria-hidden': 'true' }, '📝'),
+        el('span', { class: 'new-plan-icon' }, pixelIcon('checklist')),
         el('strong', {}, 'New simple plan'),
         el('span', { class: 'hint' }, 'Decide what to build: size, style, blocks, inspiration photos and steps.')),
       el('button', { type: 'button', class: 'card new-plan', id: 'newPlanBtn', onclick: () => newPlan({ mode: 'blocks' }) },
-        el('span', { class: 'new-plan-icon', 'aria-hidden': 'true' }, '🧊'),
+        el('span', { class: 'new-plan-icon' }, pixelIcon('planner')),
         el('strong', {}, 'New 3D block plan'),
         el('span', { class: 'hint' }, 'Place every block, layer by layer, and turn it around in 3D.'))),
     state.plans.length > 0 && el('h2', { class: 'subhead' }, 'Your plans'),

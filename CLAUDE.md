@@ -19,7 +19,7 @@ packaged for Windows with Electron).
   `inspiration.js`, `planner.js` (plan list and simple plans; the 3D block planner is
   `block-planner.js` and the 3D drawing is `view3d.js`), `checklist.js`. First-time setup is `setup.js` and the tour
   is `tour.js`. Blocks, palettes and gradients are in
-  `blocks.js`; `app.js` has saving, tabs, settings and backups; photos are stored by `images.js`.
+  `blocks.js`; the pixel-art menu icons in `icons.js`; `app.js` has saving, tabs, settings and backups; photos are stored by `images.js`.
 - `npm test` runs every browser test in `tests/` (`npm test -- <name>` runs one file). Set
   `CHROMIUM_PATH` to use a Chromium that's already installed. GitHub runs them on every push.
 - Bump the version in `package.json` and `APP_VERSION` in `app.js`, and update

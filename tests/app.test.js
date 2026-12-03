@@ -8,6 +8,20 @@ const { ROOT } = require('./helpers');
 module.exports = async t => {
   const page = await t.open();
 
+  // The pixel icons are all 16 × 16 with known colours, and the menu shows them.
+  const iconProblems = await page.evaluate(() => Object.entries(ICONS).flatMap(([name, rows]) => [
+    ...(rows.length === 16 ? [] : [`${name}: ${rows.length} rows`]),
+    ...rows.flatMap((row, y) => [...(row.length === 16 ? [] : [`${name} row ${y}: ${row.length} wide`]),
+      ...[...row].filter(ch => ch !== '.' && !ICON_COLORS[ch]).map(ch => `${name}: unknown "${ch}"`)]),
+  ]));
+  t.check('the pixel icons are all 16 × 16 with known colours', !iconProblems.length, iconProblems);
+  t.check('every tab and Settings has an icon', await page.$$eval('#tabs .pixel-icon, #settingsBtn .pixel-icon', icons => icons.length === 6 && icons.every(i => i.style.backgroundImage.includes('data:image/png'))));
+  const side = await (await page.$('.topbar')).boundingBox();
+  t.check('on desktop the menu is a sidebar on the left', side.x === 0 && side.height >= 850 && side.width < 260);
+  await page.setViewportSize({ width: 960, height: 860 });
+  t.check('on medium screens the sidebar slims to a rail', (await (await page.$('.topbar')).boundingBox()).width < 100 && !(await page.isVisible('.brand span')));
+  await page.setViewportSize({ width: 1280, height: 860 });
+
   for (const tab of ['palettes', 'inspiration', 'planner', 'checklist', 'learn']) {
     await page.click(`#tabs [data-tab="${tab}"]`);
     t.check(`the ${tab} tab opens`, await page.isVisible(`#tab-${tab}`) && (await page.$$('main > section:not([hidden])')).length === 1);
